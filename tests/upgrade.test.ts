@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { DEMO_WORKSPACES } from '../src/data/demoWorkspaces.ts';
-import { buildGoogleCalendarUrl } from '../src/utils/calendarExport.ts';
+import { DEMO_WORKSPACES } from '../src/data/demoWorkspaces';
+import { buildGoogleCalendarUrl } from '../src/utils/calendarExport';
 import {
   analyzeInterviewDelivery,
   buildDeterministicReroute,
@@ -9,7 +9,7 @@ import {
   createVerificationHash,
   formatInrLakhs,
   simulateCareerRoi,
-} from '../src/utils/workspaceEngine.ts';
+} from '../src/utils/workspaceEngine';
 import {
   compileLocalJdGap,
   evaluateLocalInterviewAnswer,
@@ -20,7 +20,7 @@ import {
   runLocalCopilot,
   scanLocalOpportunities,
 } from '../server/localCareerEngine.ts';
-import { getThemeMeta, isValidThemeId, PRISM_THEMES } from '../src/utils/themes.ts';
+import { getThemeMeta, isValidThemeId, PRISM_THEMES } from '../src/utils/themes';
 
 test('computeReadinessBreakdown calculates bounded transparent 6-factor score', () => {
   const demo = DEMO_WORKSPACES['demo-rohan'];
@@ -249,7 +249,7 @@ import {
   ALL_SUBJECTS,
   CAREER_UNIVERSE,
   searchCareerUniverse,
-} from '../src/data/careerUniverse.ts';
+} from '../src/data/careerUniverse';
 import {
   computeCareerArchetype,
   computeGamification,
@@ -258,5 +258,5 @@ import {
   roastAndBoostResume,
   SAMPLE_MESSY_RESUME,
   SKILL_BLITZ_QUESTIONS,
-} from '../src/utils/funEngines.ts';
-import { REGIONAL_LANGUAGES, t } from '../src/utils/i18n.ts';
+} from '../src/utils/funEngines';
+import { REGIONAL_LANGUAGES, t } from '../src/utils/i18n';

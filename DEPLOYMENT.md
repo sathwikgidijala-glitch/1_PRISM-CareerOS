@@ -4,6 +4,17 @@
 
 Create a repository, extract this archive, and push the contents. Do not commit `.env` files or API keys.
 
+## Vercel (production)
+
+Live: https://1prism-career-operating-system.vercel.app
+
+`vercel.json` builds the Vite/PWA client (`pnpm build:client`) into `dist/`
+and routes every `/api/*` request to the single serverless function
+`api/index.ts`, which reuses the Express app from `server.ts` (no port
+listening on Vercel). The app runs keyless — no API keys or env vars are
+required (`/api/auth/login` returns 503 unless Manus OAuth env vars are
+set; guest mode works without them). Redeploy with `npx vercel --prod`.
+
 ## Render
 
 Use the included `render.yaml`, or set the commands manually:

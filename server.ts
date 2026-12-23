@@ -16,7 +16,7 @@ import {
   runPrismCopilot,
   scanLiveOpportunities,
 } from './server/prismModules.ts';
-import type { CareerIntake } from './src/types/career.ts';
+import type { CareerIntake } from './src/types/career';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -473,6 +473,19 @@ app.use('/api', (_req, res) => {
   res.status(404).json({ error: 'Unknown PRISM API endpoint.' });
 });
 
+// Local/Docker entrypoint: only boots a listening server when this file is
+// executed directly (tsx server.ts / node server.mjs), NOT when imported by
+// the Vercel serverless function in api/index.ts.
+const isMainModule = (() => {
+  try {
+    return __filename === path.resolve(process.argv[1] ?? '');
+  } catch {
+    return false;
+  }
+})();
+
+const isVercel = Boolean(process.env.VERCEL);
+
 async function startServer() {
   const port = Number(process.env.PORT) || 3000;
   const isProd = process.env.NODE_ENV === 'production';
@@ -506,7 +519,11 @@ async function startServer() {
   });
 }
 
-startServer().catch((err) => {
-  console.error('Failed to start server:', err);
-  process.exit(1);
-});
+if (isMainModule && !isVercel) {
+  startServer().catch((err) => {
+    console.error('Failed to start server:', err);
+    process.exit(1);
+  });
+}
+
+export default app;

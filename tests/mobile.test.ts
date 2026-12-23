@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { parseAnalysisResponse } from '../src/utils/analysisResponse.ts';
+import { parseAnalysisResponse } from '../src/utils/analysisResponse';
 
 const report = {
   id: 'test-report',

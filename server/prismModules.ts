@@ -14,7 +14,7 @@ import type {
   JdGapAnalysis,
   OpportunityItem,
   ParentBriefResult,
-} from '../src/types/career.ts';
+} from '../src/types/career';
 
 /* ─── 1. Real Public GitHub Repo Listing & Built-In Source Code Audit ───── */
 

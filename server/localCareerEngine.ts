@@ -9,7 +9,7 @@ import type {
   OpportunityItem,
   ParentBriefResult,
   SkillGap,
-} from '../src/types/career.ts';
+} from '../src/types/career';
 
 interface CareerArchetype {
   id: string;
